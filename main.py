@@ -17,8 +17,10 @@ LINE = (
 
 
 def main() -> None:
-    # Gate: UTF-8 text of 1..160 characters, not only white space.
-    if not 1 <= len(LINE) <= 160 or not LINE.strip():
+    # Gate: UTF-8 text of 1..160 characters, not only white space. The
+    # judge wants one line, so refuse an embedded newline too, and keep
+    # headroom for the trailing newline the file write adds.
+    if not 1 <= len(LINE) <= 159 or not LINE.strip() or "\n" in LINE:
         raise SystemExit("line out of bounds")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
